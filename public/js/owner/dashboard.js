@@ -178,8 +178,8 @@ function renderAuthStage() {
           </div>
           ${!isLogin ? `
           <div class="config-field">
-            <label for="authRestaurant">CANTEEN / RESTAURANT NAME *</label>
-            <input id="authRestaurant" name="restaurantName" required placeholder="e.g. HCL Smart Canteen">
+            <label for="authCanteenName">CANTEEN NAME (OPTIONAL)</label>
+            <input id="authCanteenName" name="restaurantName" placeholder="e.g. HCL Smart Canteen">
           </div>
           <div class="config-field">
             <label for="authTagline">TAGLINE (OPTIONAL)</label>
@@ -846,7 +846,7 @@ function renderMenu() {
         </div>
       </div>
       <div class="menu-toolbar">
-        <input id="menuSearchInput" class="menu-search-input" type="search" value="${esc(state.menuSearch)}" placeholder="Search food name or category...">
+        <input id="menuSearchInput" class="menu-search-input" type="search" value="${esc(state.menuSearch)}" placeholder="Search menu items..." aria-label="Search menu items">
         <select id="categoryFilterSelect" class="menu-cat-select" aria-label="Filter by category">
           <option value="All" ${state.menuCategoryFilter === "All" ? "selected" : ""}>All Categories</option>
           ${categories.map((cat) => `<option value="${esc(cat)}" ${state.menuCategoryFilter === cat ? "selected" : ""}>${esc(cat)}</option>`).join("")}
@@ -1733,23 +1733,6 @@ $("#closeBillFooter")?.addEventListener("click", () => $("#billBackdrop").hidden
 $("#billBackdrop")?.addEventListener("click", (event) => {
   if (event.target === $("#billBackdrop")) $("#billBackdrop").hidden = true;
 });
-$("#copyCustomerUrlBtn")?.addEventListener("click", async () => {
-  const origin = window.location.origin && window.location.origin !== "null"
-    ? window.location.origin
-    : "http://localhost:5000";
-  const customerUrl = `${origin}/canteen/index.html?qr=HCL-CANTEEN-QR#menu`;
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(customerUrl);
-      showToast(`Copied: ${customerUrl}`);
-      return;
-    }
-  } catch {
-    // Fallback below if clipboard permission is unavailable
-  }
-  prompt("Customer Menu URL", customerUrl);
-});
-
 document.addEventListener("input", (event) => {
   if (event.target.id === "menuSearchInput") {
     state.menuSearch = event.target.value;

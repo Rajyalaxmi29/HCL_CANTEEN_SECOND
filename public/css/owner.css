@@ -258,14 +258,12 @@ button { cursor:pointer; }
   font-size:13px;font-weight:700;color:var(--primary);
 }
 .topbar-right { justify-self:end;display:flex;align-items:center;gap:8px; }
-.clock,.copy-url-btn {
+.clock {
   padding:4px 10px;border-radius:999px;
   background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   color:#334155;font-size:11px;font-weight:600;
 }
-.copy-url-btn { color:#156343;transition:background .15s,transform .12s; }
-.copy-url-btn:hover { background:#fff;transform:translateY(-1px); }
 
 /* Main Liquid Glass Container */
 .content-area { flex:1;min-height:0;overflow:hidden; }
@@ -492,10 +490,12 @@ button { cursor:pointer; }
   display:flex;align-items:center;gap:10px;margin-bottom:14px;
 }
 .menu-search-input {
-  flex:1;min-width:180px;height:38px;padding:0 14px;border-radius:10px;
+  flex:1;min-width:0;height:38px;padding:0 14px;border-radius:10px;
   border:1px solid rgba(203,213,225,.85);background:rgba(255,255,255,.86);
-  color:var(--ink);font-size:12px;outline:none;
+  color:var(--ink);font-size:12px;line-height:normal;outline:none;
+  appearance:none;-webkit-appearance:none;
 }
+.menu-search-input::placeholder { color:#64748b;opacity:1; }
 .menu-search-input:focus,.menu-cat-select:focus { border-color:#156343;box-shadow:0 0 0 3px rgba(21,99,67,.12);background:#fff; }
 .menu-cat-select {
   height:38px;min-width:150px;padding:0 12px;border-radius:10px;
@@ -887,10 +887,62 @@ button { cursor:pointer; }
   .brand,.nav-item,.customer-link,.logout-link { justify-content:center;padding:0; }
   .builder-cat-grid { grid-template-columns:1fr; }
 }
+@media (max-width:640px) {
+  .dashboard-shell { height:100vh;height:100dvh; }
+  .sidebar {
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    width:100%;height:calc(64px + env(safe-area-inset-bottom));flex:0 0 auto;
+    flex-direction:row;align-items:stretch;gap:0;
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-right:0;border-top:1px solid rgba(255,255,255,.82);
+    box-shadow:0 -4px 20px rgba(20,33,24,.10),inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .brand { display:none; }
+  .sidebar-nav {
+    flex:1;min-width:0;flex-direction:row;justify-content:space-around;gap:2px;
+    margin:0;padding:0;border:0;
+  }
+  .nav-item,.customer-link,.logout-link {
+    height:100%;min-width:0;flex-direction:column;justify-content:center;gap:3px;
+    padding:3px 2px;border-radius:8px;text-align:center;
+  }
+  .nav-item { flex:1;font-size:8px; }
+  .nav-item span,.customer-link span,.logout-link span {
+    display:block;max-width:100%;font-size:8px;line-height:1.05;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  .nav-item svg,.customer-link svg,.logout-link svg { width:17px;height:17px; }
+  .sidebar-footer {
+    flex-direction:row;align-items:stretch;gap:2px;margin:0;padding:0;border:0;
+  }
+  .customer-link,.logout-link { flex:0 0 48px;width:48px; }
+  .dashboard-main {
+    height:100vh;height:100dvh;
+    padding:8px 10px calc(68px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    height:46px;grid-template-columns:minmax(0,1fr) auto;gap:6px;
+    margin-bottom:8px;padding:0 2px;
+  }
+  .topbar-center-pill { display:none; }
+  .topbar-left { gap:5px; }
+  .topbar-brand { max-width:40vw;font-size:12px; }
+  .topbar-right { gap:4px; }
+  .clock { padding:4px 7px;font-size:10px; }
+  .dashboard-section { padding:14px 12px;border-radius:14px; }
+  .section-heading { align-items:flex-start;flex-direction:column;gap:5px; }
+  .panel { padding:13px 12px; }
+  .stage-screen { height:100vh;height:100dvh;padding:12px 12px 20px; }
+  .auth-card { padding:20px 18px; }
+  .builder-shell-card,.category-config-card { padding:18px 16px; }
+  .sales-tabs { max-width:100%; }
+  .inv-search-wrap { flex:1;min-width:140px; }
+  .inv-search-input { width:100%; }
+}
 @media (max-width:540px) {
   .metric-grid,.config-field-row { grid-template-columns:1fr; }
   .menu-toolbar { flex-direction:column;align-items:stretch; }
-  .topbar-center-pill { display:none; }
+  .menu-search-input { flex:0 0 48px;width:100%;height:48px;font-size:16px;padding:0 14px;border-radius:12px; }
   .sales-periods { width:100%;overflow:auto; }
   .sales-period { padding-inline:7px; }
   .sales-controls input[type="date"] { flex:1;min-width:105px; }
